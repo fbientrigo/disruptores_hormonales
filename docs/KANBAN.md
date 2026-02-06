@@ -9,15 +9,12 @@
 ---
 
 ## [BACKLOG]
-- CC-001 — Definir Fase 0 (alcance, preguntas, criterios de éxito).  
-  - Owner: ATLAS  
-  - Next: Crear tareas de arquitectura y evidencia.
-- CC-002 — Mapa regulatorio Chile (cosméticos, claims, disruptores endocrinos, etiquetado).  
-  - Owner: LIBRARIAN  
-  - Next: Crear `docs/regulatory/INDEX.md` y lista de PDFs.
 - CC-003 — Evidence Review inicial: endpoints, marcadores, exposición, confusores (SOTA).  
   - Owner: ORACLE  
   - Next: Reporte `docs/evidence/sota_baseline.md`.
+- CC-006 — Human Validation Criteria Definition
+  - Owner: HUMAN(Fabian/Beatriz)
+  - Next: Validate "Tox Risk + Stat Sig" criteria.
 
 ---
 
@@ -42,4 +39,18 @@
 ---
 
 ## [DONE]
-- (vacío)
+- CC-001 — Definir Fase 0 (alcance, preguntas, criterios de éxito).
+  - Owner: ATLAS
+  - Artifact: [Minuta Architecture Kickoff](meetings/architecture_kickoff_20260205.md)
+- CC-002 — Mapa regulatorio Chile (cosméticos, claims, disruptores endocrinos, etiquetado).  
+  - Owner: LIBRARIAN  
+  - Artifact: [Regulatory Index](docs/regulatory/INDEX.md)
+- CC-004 — Stack Setup & Validation
+  - Owner: SISYPHUS
+  - Artifact: [requirements.txt](requirements.txt)
+- CC-005 — Regulatory Index Creation
+  - Owner: LIBRARIAN
+  - Artifact: [Regulatory Index](docs/regulatory/INDEX.md)
+- CC-007 — SOTA Evidence Plan
+  - Owner: ORACLE
+  - Artifact: [SOTA Evidence Plan](docs/evidence/plan.md)
