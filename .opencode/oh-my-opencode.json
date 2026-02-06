@@ -1,0 +1,38 @@
+{
+  "agents": {
+    // ATLAS: El Scrum Master (Gestión rápida)
+    "atlas": {
+      "model": "google/antigravity-gemini-3-flash",
+      "variant": "high",
+      "role_definition": "Scrum Master & Project Manager. Source of truth: GitHub Issues + KANBAN.md."
+    },
+    // SISYPHUS: El Ingeniero (Código preciso)
+    "sisyphus": {
+      "model": "openai/gpt-5.2-codex",
+      "temperature": 0.2, // Frío para código exacto
+      "role_definition": "Lead Engineer. Hard sciences & Python Expert."
+    },
+    // ORACLE: El Investigador (SOTA)
+    "oracle": {
+      "enabled": true,
+      "model": "google/antigravity-gemini-3-pro", 
+      "variant": "high", // Contexto alto para leer papers
+      "role_definition": "SOTA Researcher. Verifica bioactividad y regulación. Usa MCP de búsqueda.",
+      "tools": ["web_search"] // Habilita búsqueda web nativa
+    },
+    // LIBRARIAN: El Documentalista
+    "librarian": {
+      "enabled": true,
+      "model": "google/antigravity-gemini-3-flash",
+      "role_definition": "Keeper of docs via meetings/ logs."
+    },
+    // PROMETHEUS: El Planificador Global
+    "prometheus": {
+      "enabled": true,
+      "replace_plan": true,
+      "model": "google/antigravity-gemini-3-pro"
+    }
+  },
+  // Habilitamos MCPs. Si quieres usar 'grep_app' o búsquedas externas, deja esto vacío.
+  "disabled_mcps": [] 
+}

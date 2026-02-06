@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "oh-my-opencode@latest",
+    "opencode-antigravity-auth@latest"
+  ],
+  // Instrucciones globales que siempre están en contexto
+  "instructions": [
+    "AGENTS.md", // Tu constitución
+    "docs/KANBAN.md" // Tu estado actual
+  ],
+  "permission": {
+    // PERMISO GLOBAL: Permite leer/escribir todo por defecto ("Modo Dios")
+    "*": "allow", 
+    
+    "fs": {
+      // Bloqueo de seguridad: Protege el historial git y secretos
+      "write": {
+        ".git/**/*": "deny",
+        "**/*.pem": "deny",
+        "**/*.key": "deny",
+        "**/.env*": "ask", // Preguntar antes de tocar variables de entorno
+        "*": "allow" // Todo lo demás es permitido
+      }
+    },
+
+    "bash": {
+      // PERMISO TOTAL DE TERMINAL
+      "*": "allow",
+      
+      // Integración GitHub (SbnAI) - Explícito para que no pregunte
+      "gh *": "allow",
+      "git status": "allow",
+      "git diff": "allow",
+      "git add *": "allow",
+      
+      // Frenos de emergencia (Safety Rails)
+      "rm -rf *": "ask",
+      "git push*": "ask", // Confirmar antes de subir cambios
+      "git commit*": "ask" // Confirmar el mensaje del commit
+    },
+    
+    // Permitir acceso a la red para búsquedas y MCPs
+    "http": "allow",
+    "browser": "allow"
+  }
+}
